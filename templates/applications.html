@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My applications · Campusly{% endblock %}
+{% block breadcrumb %}My applications{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">EVERY STEP COUNTS</div><h1>My applications</h1><p>All the roles you’ve put yourself forward for.</p></div><a href="{{ url_for('jobs') }}" class="button button-dark button-small">Find another role <span>↗</span></a></section>
+<section class="panel full-table-panel">{% if applications %}<div class="table-wrap"><table><thead><tr><th>ROLE</th><th>LOCATION</th><th>APPLIED</th><th>STATUS</th><th></th></tr></thead><tbody>{% for item in applications %}<tr><td><strong>{{ item.title }}</strong><small class="cell-sub">{{ item.company_name }}</small></td><td>{{ item.location }}</td><td>{{ item.applied_at.strftime('%b %d, %Y') }}</td><td><span class="status status-{{ item.status|lower }}">{{ item.status }}</span></td><td><a class="row-arrow" href="{{ url_for('jobs', q=item.title) }}">↗</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state large-empty"><span class="empty-icon">↗</span><h2>Your next step starts here</h2><p>You haven’t applied to any roles yet. Explore opportunities that feel right for you.</p><a class="button button-dark button-small" href="{{ url_for('jobs') }}">Explore opportunities <span>→</span></a></div>{% endif %}</section>
+{% endblock %}

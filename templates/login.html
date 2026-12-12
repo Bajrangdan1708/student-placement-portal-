@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Campusly{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER</div><h1>Welcome back.<br><span>Let's get you there.</span></h1><p>Your next opportunity could be one sign-in away.</p><div class="auth-aside-decoration"><span>✦</span><span>↗</span><span>·</span><div class="auth-aside-card"><span class="company-symbol">C</span><div><strong>A future worth building</strong><small>Starts with a first step.</small></div></div></div></div>
+  <div class="auth-card"><div class="auth-card-heading"><span class="auth-kicker">GOOD TO SEE YOU</span><h2>Sign in to Campusly</h2><p>Pick up right where your career journey left off.</p></div><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="190" placeholder="you@university.edu" value="{{ request.form.get('email','') }}"></label><label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><button class="button button-dark button-full" type="submit">Sign in <span>↗</span></button></form><div class="auth-switch">New to Campusly? <a href="{{ url_for('register') }}">Create an account <span>→</span></a></div><div class="auth-secure">⌑ &nbsp; Your information is private and secure.</div></div>
+</section>
+{% endblock %}

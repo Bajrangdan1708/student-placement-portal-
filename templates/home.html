@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Campusly · Your next chapter starts here{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAREER, IN MOTION</div>
+    <h1>Small steps.<br><span>Big beginnings.</span></h1>
+    <p class="hero-intro">The right first role can change everything. Find opportunities that match your ambition and take the next step with confidence.</p>
+    <div class="hero-actions"><a class="button button-dark" href="{{ url_for('register') }}">Find your opportunity <span>↗</span></a><a href="{{ url_for('login') }}" class="text-link">I already have an account <span>→</span></a></div>
+    <div class="hero-proof"><div class="proof-avatars"><span>R</span><span>A</span><span>S</span><span>+</span></div><div><strong>A brighter start for every graduate</strong><small>Discover roles from teams ready to invest in you.</small></div></div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="hero-illustration">
+      <div class="illustration-sun"></div><div class="illustration-hill hill-back"></div><div class="illustration-hill hill-front"></div>
+      <div class="illustration-card"><div class="illus-card-top"><span class="company-symbol">N</span><span class="illus-dots">•••</span></div><strong>Software Engineer</strong><small>Northstar Technologies</small><div class="illus-tags"><span>Full-time</span><span>7.0+ CGPA</span></div><div class="illus-card-foot"><span>Great match for you</span><span class="match-check">✓</span></div></div>
+      <div class="floating-note note-top"><span class="note-icon note-lime">✓</span><span><strong>Profile complete</strong><small>You're ready to apply</small></span></div>
+      <div class="floating-note note-bottom"><span class="note-icon note-lavender">↗</span><span><strong>New opportunity</strong><small>Just posted · 2 min ago</small></span></div>
+      <span class="sparkle sparkle-a">✳</span><span class="sparkle sparkle-b">✦</span><span class="sparkle sparkle-c">·</span>
+    </div>
+  </div>
+</section>
+<section class="trust-strip"><span>MADE FOR THE MOMENT BEFORE WHAT'S NEXT</span><div><b>Explore</b><i>·</i><b>Apply</b><i>·</i><b>Grow</b><i>·</i><b>Repeat</b></div></section>
+<section class="steps-section"><div class="section-intro"><div class="eyebrow">A BETTER WAY FORWARD</div><h2>Your launchpad,<br>not just another job board.</h2><p>From your first profile update to your first offer, we make the journey feel a little less overwhelming.</p></div><div class="steps-grid"><article class="step-card"><span class="step-number">01</span><span class="step-icon step-icon-green">◈</span><h3>Show up as you</h3><p>Build a profile that brings your academics, skills and ambitions together in one place.</p></article><article class="step-card"><span class="step-number">02</span><span class="step-icon step-icon-blue">⌕</span><h3>Find your fit</h3><p>Explore real opportunities and see which roles line up with your eligibility and interests.</p></article><article class="step-card"><span class="step-number">03</span><span class="step-icon step-icon-peach">↗</span><h3>Make your move</h3><p>Apply in a few clicks, keep track of every application and focus on what comes next.</p></article></div></section>
+<section class="opportunities-section" id="opportunities"><div class="section-heading"><div><div class="eyebrow">A FEW PLACES TO START</div><h2>Fresh opportunities</h2></div><a class="text-link" href="{{ url_for('register') }}">See what fits you <span>→</span></a></div>
+  {% if jobs %}<div class="public-job-grid">{% for job in jobs %}<article class="public-job-card"><div class="job-company-line"><span class="company-symbol company-symbol-small">{{ job.company_name[:1]|upper }}</span><span class="job-type">{{ job.employment_type }}</span></div><h3>{{ job.title }}</h3><p>{{ job.company_name }} <span>·</span> {{ job.location }}</p><div class="public-job-meta"><span>◉ {{ job.eligibility_cgpa }}+ CGPA</span><span>Apply by {{ job.deadline.strftime('%b %d') }}</span></div><a href="{{ url_for('register') }}" class="card-arrow" aria-label="Create an account to apply">↗</a></article>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">✦</span><h3>New opportunities are on their way</h3><p>Check back soon for the latest roles from our partner companies.</p></div>{% endif %}
+</section>
+<section class="closing-banner"><div><div class="eyebrow">YOUR STORY IS JUST GETTING STARTED</div><h2>There's a place for<br>your potential here.</h2></div><a href="{{ url_for('register') }}" class="button button-light">Create your free profile <span>↗</span></a><span class="closing-spark">✳</span></section>
+{% endblock %}
